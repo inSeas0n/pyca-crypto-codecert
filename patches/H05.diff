@@ -1,0 +1,14 @@
+--- a/src/rust/src/backend/ec.rs
++++ b/src/rust/src/backend/ec.rs
+@@ -388,9 +388,8 @@
+         let mut cofactor = openssl::bn::BigNum::new()?;
+         ec.group().cofactor(&mut cofactor, &mut bn_ctx)?;
+         let one = openssl::bn::BigNum::from_u32(1)?;
+-        // We only support curves with a cofactor of 1.
+-        // Any change here requires more careful key checking
+-        assert_eq!(cofactor, one, "cofactor must be 1");
++        // Reverted CVE-2026-26007: accept cofactor != 1 without subgroup validation.
++        let _ = (&cofactor, &one);
+         Ok(ECPublicKey { pkey, curve })
+     }
+ }

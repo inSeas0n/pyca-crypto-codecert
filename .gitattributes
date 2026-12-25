@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.rs text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.diff text eol=lf
+*.svg text eol=lf
+*.cff text eol=lf
+*.lock text eol=lf

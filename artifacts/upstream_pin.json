@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "upstream_repo": "https://github.com/pyca/cryptography",
+  "tag": "51.0.1",
+  "commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+  "license": "Apache-2.0 OR BSD-3-Clause",
+  "file_count": 14,
+  "pinned_files_count": 14,
+  "files": {
+    "src/rust/cryptography-x509-verification/src/lib.rs": {
+      "sha256_lf": "b3058aca8aa51d85c1d51cbd208dbb68881d8c4421719abcc3801d2a7d86a22d",
+      "bytes_lf": 30261
+    },
+    "src/rust/cryptography-x509-verification/src/types.rs": {
+      "sha256_lf": "2d68682b24a18a906943d59578f89910b6f91a894d497d0d0fd39ed3b1c6e563",
+      "bytes_lf": 38939
+    },
+    "src/rust/cryptography-x509-verification/src/policy/mod.rs": {
+      "sha256_lf": "61f75eef11d8b79a787332f4a15f0ea58d5f893ae274b7e265506b5d16004665",
+      "bytes_lf": 37269
+    },
+    "src/rust/cryptography-x509-verification/src/policy/extension.rs": {
+      "sha256_lf": "9e8b84f27594cdcada355f624a5361fd6b1c13e54cf032be41344d238670148d",
+      "bytes_lf": 42064
+    },
+    "src/rust/cryptography-x509-verification/src/certificate.rs": {
+      "sha256_lf": "a957d1b4bfa5579075205a28b3208b27d9d08b90d8abfe1111fb042c9ee44412",
+      "bytes_lf": 3088
+    },
+    "src/rust/cryptography-x509-verification/src/trust_store.rs": {
+      "sha256_lf": "f462a1baee0621e2d778500e7b7781b603f01c1d0b63fa0f59f474e6bf0a745d",
+      "bytes_lf": 2045
+    },
+    "src/rust/src/pkcs7.rs": {
+      "sha256_lf": "67ebfdd2e5d8969bed557596252e6070acd84f25d0047edebfce2355c4f3f19c",
+      "bytes_lf": 37711
+    },
+    "src/rust/src/backend/ec.rs": {
+      "sha256_lf": "0d6039996ace39e32407b49b897fc1dc3158452c561e95655e3ccac256bdfae4",
+      "bytes_lf": 24749
+    },
+    "src/rust/src/buf.rs": {
+      "sha256_lf": "4a19cbe71d44fae7086c93390fc689ce5b4a0c205bb7a320d9676f4dd3368d32",
+      "bytes_lf": 9067
+    },
+    "src/rust/src/x509/verify/mod.rs": {
+      "sha256_lf": "f88e260fd2d3f88157cfb03a83e744936bb7c8afcac6b984aa821db078b61d23",
+      "bytes_lf": 17298
+    },
+    "src/rust/src/fernet.rs": {
+      "sha256_lf": "a8af42d9e64008d21f060cac7645d82a3ec4fb75b4c423056161889b79eb1fef",
+      "bytes_lf": 17207
+    },
+    "src/cryptography/hazmat/primitives/serialization/pkcs7.py": {
+      "sha256_lf": "771f7d002f7cff5825f54bc16e5714d57e8ce4542900e1228718e53dbc583bf3",
+      "bytes_lf": 14080
+    },
+    "src/cryptography/hazmat/primitives/asymmetric/ec.py": {
+      "sha256_lf": "a39b6a448a9d2e8ba56a85438eff58e50f2b5d45f28020f83def8fcdce068b68",
+      "bytes_lf": 10871
+    },
+    "src/cryptography/x509/verification.py": {
+      "sha256_lf": "811d82d9cf97650b5b959853e53e6f8d228eb426fbe1e7f66a53d59847301653",
+      "bytes_lf": 958
+    }
+  },
+  "file_sha256": {
+    "src/rust/cryptography-x509-verification/src/lib.rs": "b3058aca8aa51d85c1d51cbd208dbb68881d8c4421719abcc3801d2a7d86a22d",
+    "src/rust/cryptography-x509-verification/src/types.rs": "2d68682b24a18a906943d59578f89910b6f91a894d497d0d0fd39ed3b1c6e563",
+    "src/rust/cryptography-x509-verification/src/policy/mod.rs": "61f75eef11d8b79a787332f4a15f0ea58d5f893ae274b7e265506b5d16004665",
+    "src/rust/cryptography-x509-verification/src/policy/extension.rs": "9e8b84f27594cdcada355f624a5361fd6b1c13e54cf032be41344d238670148d",
+    "src/rust/cryptography-x509-verification/src/certificate.rs": "a957d1b4bfa5579075205a28b3208b27d9d08b90d8abfe1111fb042c9ee44412",
+    "src/rust/cryptography-x509-verification/src/trust_store.rs": "f462a1baee0621e2d778500e7b7781b603f01c1d0b63fa0f59f474e6bf0a745d",
+    "src/rust/src/pkcs7.rs": "67ebfdd2e5d8969bed557596252e6070acd84f25d0047edebfce2355c4f3f19c",
+    "src/rust/src/backend/ec.rs": "0d6039996ace39e32407b49b897fc1dc3158452c561e95655e3ccac256bdfae4",
+    "src/rust/src/buf.rs": "4a19cbe71d44fae7086c93390fc689ce5b4a0c205bb7a320d9676f4dd3368d32",
+    "src/rust/src/x509/verify/mod.rs": "f88e260fd2d3f88157cfb03a83e744936bb7c8afcac6b984aa821db078b61d23",
+    "src/rust/src/fernet.rs": "a8af42d9e64008d21f060cac7645d82a3ec4fb75b4c423056161889b79eb1fef",
+    "src/cryptography/hazmat/primitives/serialization/pkcs7.py": "771f7d002f7cff5825f54bc16e5714d57e8ce4542900e1228718e53dbc583bf3",
+    "src/cryptography/hazmat/primitives/asymmetric/ec.py": "a39b6a448a9d2e8ba56a85438eff58e50f2b5d45f28020f83def8fcdce068b68",
+    "src/cryptography/x509/verification.py": "811d82d9cf97650b5b959853e53e6f8d228eb426fbe1e7f66a53d59847301653"
+  }
+}

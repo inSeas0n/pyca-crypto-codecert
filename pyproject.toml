@@ -1,0 +1,29 @@
+[project]
+name = "pyca-crypto-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 & Rust+Python real-code formal verification suite for pyca/cryptography@51.0.1"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.14,<3.15"
+authors = [
+    { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+exclude = ["third_party", ".pytest_cache", ".ruff_cache", "lean/.lake", "harness/target"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.ty.environment]
+extra-paths = ["third_party/cryptography/src"]
+
+[tool.ty.src]
+exclude = ["third_party", ".pytest_cache", ".ruff_cache", "lean/.lake", "harness/target"]

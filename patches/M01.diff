@@ -1,0 +1,11 @@
+--- a/src/rust/cryptography-x509-verification/src/lib.rs
++++ b/src/rust/cryptography-x509-verification/src/lib.rs
+@@ -286,7 +286,7 @@
+                         &san,
+                         budget,
+                     )?;
+-                    if status.is_match() {
++                    if status.is_match() && constraints.permitted_subtrees.is_none() {
+                         return Err(ValidationError::new(ValidationErrorKind::Other(
+                             "excluded name constraint matched SAN".into(),
+                         )));

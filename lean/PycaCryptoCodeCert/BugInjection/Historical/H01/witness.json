@@ -1,0 +1,14 @@
+{
+  "case_id": "H01",
+  "category": "historical",
+  "advisory_id": "CVE-2026-69248",
+  "ghsa_id": "GHSA-m2h6-j472-rp4c",
+  "target_files": [
+    "src/rust/cryptography-x509-verification/src/types.rs"
+  ],
+  "patch": "patches/H01.diff",
+  "patch_sha256": "93359faabca49db66d66c05e26deb44d845e591fae1120907fcd786d3d0ec845",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Historical.H01.buggy_not_safe",
+  "witness_token": "WITNESS_H01_X509_WILDCARD_PERMITTED_ESCAPE",
+  "description": "Revert DNSConstraint::permits wildcard containment check to overlap matching, letting *.example.com escape permitted foo.example.com."
+}

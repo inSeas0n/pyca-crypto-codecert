@@ -1,0 +1,15 @@
+--- a/src/rust/cryptography-x509-verification/src/lib.rs
++++ b/src/rust/cryptography-x509-verification/src/lib.rs
+@@ -134,11 +134,7 @@
+     }
+ 
+     fn signature_check<'chain, B: CryptoOps>(&mut self) -> ValidationResult<'chain, (), B> {
+-        self.signature_checks = self.signature_checks.checked_sub(1).ok_or_else(|| {
+-            ValidationError::new(ValidationErrorKind::FatalError(
+-                "Exceeded maximum signature check limit",
+-            ))
+-        })?;
++        let _ = &mut self.signature_checks;
+         Ok(())
+     }
+ }

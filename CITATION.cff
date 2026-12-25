@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use PycaCryptoCodeCert or its BugInjection disproof and Rust+Python parity suite, please cite it as below."
+title: "PycaCryptoCodeCert: Pure-Init Lean 4.37.0 & Rust+Python Real-Code Formal Verification Suite for pyca/cryptography v51.0.1"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "pyca/cryptography"
+  - "X.509"
+  - "NameConstraints"
+  - "PKCS#7"
+  - "Bleichenbacher oracle"
+  - "elliptic curves"
+  - "Rust FFI"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting pyca/cryptography v51.0.1 (commit
+  0221b028c126b682abadbc37f56f6ca2a2a453f3, Apache-2.0 OR BSD-3-Clause) across six 2026 security
+  advisories (CVE-2026-69248, CVE-2026-34073, CVE-2026-69249, CVE-2026-69247, CVE-2026-26007,
+  CVE-2026-39892) and two surgical invariants (M01 RFC 5280 excludedSubtrees override, M02
+  v51.0.0 check_no_overlap partial aliasing). Consumes verbatim vendored ConstellationCore v1.5.0
+  (CertComb, Protocol, ByteSec, MemLayout, PairwiseWitness), proving 73 audited project-owned
+  public theorems (65 zero-axiom [], 8 [propext], 0 Classical.choice, 0 Quot.sound) plus 254
+  vendored canon theorems (327 public theorems total), 32 anonymous Challenge.lean mirrors with
+  39 #guard_msgs axiom pins replayed across 5/5 independent Lean 4 kernels, 8/8 lowercase failing
+  negative controls, 176/176 live Rust (#![forbid(unsafe_code)]) + Python cryptography==51.0.1
+  differential parity vectors (r = 1.0, CLEAR_PUBLIC_PATCHED_UPSTREAM, auto_embargo_latched =
+  false), 8/8 isolated TempDir CVE-reintroduction kills (live_repo_unchanged = true), and an
+  Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.0714% (62 / 5,787 project-owned LOC;
+  0.6265% across 9,896 full-repo LOC including 4,109 LOC vendored canon). Independent personal
+  research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); not
+  affiliated with, endorsed by, or sponsored by the Python Cryptographic Authority (pyca),
+  OpenSSL, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or
+  Kaggle.

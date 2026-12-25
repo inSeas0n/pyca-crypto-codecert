@@ -1,0 +1,302 @@
+{
+  "schema_version": "pyca-crypto-dual-tcb-v1",
+  "repo_root": ".",
+  "ok": true,
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "files_scanned_project_owned": 52,
+  "files_scanned_total": 53,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 62,
+    "stratum2_tier2_models_loc": 493,
+    "stratum3_disjoint_proofs_loc": 1268,
+    "stratum4_safe_host_code_loc": 3964,
+    "project_owned_total_loc": 5787,
+    "tier1_pct_project_owned": 1.0714,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "project_owned_total_loc": 5787,
+    "stratum5_vendored_canon_loc": 4109,
+    "five_strata_total_loc": 9896,
+    "tier1_pct_five_strata": 0.6265
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "rust_unsafe_found": {},
+    "rust_missing_forbid_unsafe_code": [],
+    "python_forbidden_calls_found": {}
+  },
+  "per_file": {
+    "harness/build.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "rust",
+      "loc": 76,
+      "forbid_unsafe_code": true
+    },
+    "harness/src/lib.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "rust",
+      "loc": 727,
+      "forbid_unsafe_code": true
+    },
+    "harness/test_py_parity.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 618
+    },
+    "harness/tests/bug_injection_witnesses.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "rust",
+      "loc": 150,
+      "forbid_unsafe_code": true
+    },
+    "harness/tests/golden_vectors_parity.rs": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "rust",
+      "loc": 171,
+      "forbid_unsafe_code": true
+    },
+    "lean/Challenge.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 189
+    },
+    "lean/EmitGoldenVectors.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 13
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/All.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 28
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H01/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 10
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H01/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H01/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 7
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H02/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 10
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H02/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H02/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 7
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H03/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 24
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H03/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H03/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 8
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H04/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H04/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 13
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H04/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 8
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H05/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 10
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H05/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H05/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 5
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H06/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 11
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H06/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Historical/H06/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 14
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Mutants/M01/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 10
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Mutants/M01/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 11
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Mutants/M01/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 5
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Mutants/M02/Disproof.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 11
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Mutants/M02/NonVacuity.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 12
+    },
+    "lean/PycaCryptoCodeCert/BugInjection/Mutants/M02/Witness.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 9
+    },
+    "lean/PycaCryptoCodeCert/Proofs/Compositional.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 78
+    },
+    "lean/PycaCryptoCodeCert/Proofs/EccSubgroupAndBuffer.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 223
+    },
+    "lean/PycaCryptoCodeCert/Proofs/Pkcs7UniformError.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 59
+    },
+    "lean/PycaCryptoCodeCert/Proofs/X509NameConstraints.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 156
+    },
+    "lean/PycaCryptoCodeCert/Proofs/X509PathBudget.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 105
+    },
+    "lean/PycaCryptoCodeCert/Spec/EccSubgroupAndBuffer.lean": {
+      "stratum": "stratum2_tier2_models",
+      "lang": "lean",
+      "loc": 31
+    },
+    "lean/PycaCryptoCodeCert/Spec/Pkcs7UniformError.lean": {
+      "stratum": "stratum2_tier2_models",
+      "lang": "lean",
+      "loc": 28
+    },
+    "lean/PycaCryptoCodeCert/Spec/SecuritySpec.lean": {
+      "stratum": "stratum1_tier1_security_spec",
+      "lang": "lean",
+      "loc": 62
+    },
+    "lean/PycaCryptoCodeCert/Spec/VectorSchema.lean": {
+      "stratum": "stratum2_tier2_models",
+      "lang": "lean",
+      "loc": 356
+    },
+    "lean/PycaCryptoCodeCert/Spec/X509NameConstraints.lean": {
+      "stratum": "stratum2_tier2_models",
+      "lang": "lean",
+      "loc": 37
+    },
+    "lean/PycaCryptoCodeCert/Spec/X509PathBudget.lean": {
+      "stratum": "stratum2_tier2_models",
+      "lang": "lean",
+      "loc": 41
+    },
+    "lean/PycaCryptoCodeCert.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 13
+    },
+    "lean/Vendor/ConstellationCoreSingle.lean": {
+      "stratum": "stratum5_vendored_canon",
+      "lang": "lean",
+      "loc": 4109
+    },
+    "lean/VerifyAxioms.lean": {
+      "stratum": "stratum3_disjoint_proofs",
+      "lang": "lean",
+      "loc": 147
+    },
+    "scripts/audit_live_pyca.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 165
+    },
+    "scripts/build_comparator.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 97
+    },
+    "scripts/emit_exports.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 226
+    },
+    "scripts/run_cve_reintro.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 281
+    },
+    "scripts/trust_audit.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 474
+    },
+    "scripts/verify_all.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 700
+    },
+    "tests/test_pyca_crypto_codecert.py": {
+      "stratum": "stratum4_safe_host_code",
+      "lang": "python",
+      "loc": 279
+    }
+  }
+}

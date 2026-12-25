@@ -1,0 +1,15 @@
+[package]
+name = "pyca-crypto-codecert-harness"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+asn1 = { version = "0.25.0", default-features = false }
+cryptography-x509 = { path = "../third_party/cryptography/src/rust/cryptography-x509" }
+cryptography-x509-verification = { path = "../third_party/cryptography/src/rust/cryptography-x509-verification" }
+pem = { version = "4", default-features = false }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

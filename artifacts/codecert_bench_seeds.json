@@ -1,0 +1,91 @@
+{
+  "schema_version": "harbor-bench-seeds-v1.3",
+  "project": "PycaCryptoCodeCert",
+  "upstream_repo": "https://github.com/pyca/cryptography",
+  "upstream_tag": "51.0.1",
+  "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+  "seed_count": 4,
+  "core_cve_overlap_count": 0,
+  "seeds": [
+    {
+      "seed_id": "seed-rs-r1-ip-as-dnsname",
+      "slot": "S1",
+      "advisory_id": "HARBOR-SEED-PYCA-S1-IP-AS-DNSNAME",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "language": "rust",
+      "domain": "rust_python_crypto_pki",
+      "upstream_repo": "https://github.com/pyca/cryptography",
+      "upstream_tag": "51.0.1",
+      "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+      "target_files": [
+        "src/rust/src/x509/verify/mod.rs"
+      ],
+      "target_symbols": [
+        "build_subject",
+        "IPAddress::from_str"
+      ],
+      "summary": "Reject IP address literals passed as DNSName subjects in ServerVerifier policy construction."
+    },
+    {
+      "seed_id": "seed-rs-r2-crit-dirname-nc",
+      "slot": "S2",
+      "advisory_id": "HARBOR-SEED-PYCA-S2-CRIT-DIRNAME-NC",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "language": "rust",
+      "domain": "rust_python_crypto_pki",
+      "upstream_repo": "https://github.com/pyca/cryptography",
+      "upstream_tag": "51.0.1",
+      "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+      "target_files": [
+        "src/rust/cryptography-x509-verification/src/lib.rs"
+      ],
+      "target_symbols": [
+        "contains_directory_name",
+        "GeneralName::DirectoryName"
+      ],
+      "summary": "Fail closed on critical NameConstraints extensions containing unsupported directoryName subtrees."
+    },
+    {
+      "seed_id": "seed-rs-r3-ec-priv-order",
+      "slot": "S3",
+      "advisory_id": "HARBOR-SEED-PYCA-S3-EC-PRIV-ORDER",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "language": "rust",
+      "domain": "rust_python_crypto_pki",
+      "upstream_repo": "https://github.com/pyca/cryptography",
+      "upstream_tag": "51.0.1",
+      "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+      "target_files": [
+        "src/rust/src/backend/ec.rs"
+      ],
+      "target_symbols": [
+        "EllipticCurvePrivateNumbers",
+        "check_key"
+      ],
+      "summary": "Reject EllipticCurvePrivateNumbers whose private_value is not strictly smaller than curve order."
+    },
+    {
+      "seed_id": "seed-rs-r4-fernet-base64",
+      "slot": "S4",
+      "advisory_id": "HARBOR-SEED-PYCA-S4-FERNET-BASE64",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "language": "rust",
+      "domain": "rust_python_crypto_pki",
+      "upstream_repo": "https://github.com/pyca/cryptography",
+      "upstream_tag": "51.0.1",
+      "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+      "target_files": [
+        "src/rust/src/fernet.rs"
+      ],
+      "target_symbols": [
+        "decrypt_at_time",
+        "Fernet"
+      ],
+      "summary": "Verify Fernet v51.0.1 token decoding bounds, TTL window enforcement, and HMAC tag verification."
+    }
+  ]
+}

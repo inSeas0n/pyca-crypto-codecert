@@ -1,0 +1,11 @@
+--- a/src/rust/src/buf.rs
++++ b/src/rust/src/buf.rs
+@@ -241,7 +241,7 @@
+     let data_end = data_start + data.len();
+     let buf_start = buf.as_ptr() as usize;
+     let buf_end = buf_start + buf.len();
+-    if data_start < buf_end && buf_start < data_end {
++    if data_start == buf_start && data_end == buf_end {
+         return Err(pyo3::exceptions::PyValueError::new_err(
+             "data and buf must not overlap",
+         ));

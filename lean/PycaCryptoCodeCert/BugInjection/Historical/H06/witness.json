@@ -1,0 +1,14 @@
+{
+  "case_id": "H06",
+  "category": "historical",
+  "advisory_id": "CVE-2026-39892",
+  "ghsa_id": "GHSA-p423-j2cm-9vmq",
+  "target_files": [
+    "src/rust/src/buf.rs"
+  ],
+  "patch": "patches/H06.diff",
+  "patch_sha256": "2894bec6aae552d0cd1ffec5e5fba32de4c9e73a51701646911749d88c2028c8",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Historical.H06.buggy_not_safe",
+  "witness_token": "WITNESS_H06_FFI_NONCONTIGUOUS_BUFFER_OOB",
+  "description": "Revert buf.is_c_contiguous() check in _extract_buffer_length, admitting reversed/strided Python buffers into Rust FFI."
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "H03",
+  "category": "historical",
+  "advisory_id": "CVE-2026-69249",
+  "ghsa_id": "GHSA-jwv3-5hgf-82ww",
+  "target_files": [
+    "src/rust/cryptography-x509-verification/src/lib.rs"
+  ],
+  "patch": "patches/H03.diff",
+  "patch_sha256": "c07a82101860f77ffc85e3fdb1a401e9b2be9118048a5c71b4e4b50711c4ee22",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Historical.H03.buggy_not_safe",
+  "witness_token": "WITNESS_H03_X509_DUP_INTERMEDIATE_BUDGET_DOS",
+  "description": "Revert Budget::signature_check limit (128) allowing duplicate self-signed intermediates to trigger exponential path-building DoS."
+}

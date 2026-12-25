@@ -1,0 +1,84 @@
+# PycaCryptoCodeCert BugInjection Manifest (6 Historical 2026 CVEs + 2 Surgical Mutants)
+upstream_repo = "https://github.com/pyca/cryptography"
+upstream_tag = "51.0.1"
+upstream_commit = "0221b028c126b682abadbc37f56f6ca2a2a453f3"
+
+[[bugs]]
+id = "H01"
+category = "Historical"
+advisory_id = "CVE-2026-69248"
+target_file = "src/rust/cryptography-x509-verification/src/types.rs"
+patch = "patches/H01.diff"
+patch_sha256 = "93359faabca49db66d66c05e26deb44d845e591fae1120907fcd786d3d0ec845"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Historical.H01.buggy_not_safe"
+witness_token = "WITNESS_H01_X509_WILDCARD_PERMITTED_ESCAPE"
+
+[[bugs]]
+id = "H02"
+category = "Historical"
+advisory_id = "CVE-2026-34073"
+target_file = "src/rust/cryptography-x509-verification/src/types.rs"
+patch = "patches/H02.diff"
+patch_sha256 = "97e7990edeecd33bb00394ca57d0a927217b3d05ca0596e81d7c9f1a2b9283db"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Historical.H02.buggy_not_safe"
+witness_token = "WITNESS_H02_X509_WILDCARD_EXCLUDED_PEER_BYPASS"
+
+[[bugs]]
+id = "H03"
+category = "Historical"
+advisory_id = "CVE-2026-69249"
+target_file = "src/rust/cryptography-x509-verification/src/lib.rs"
+patch = "patches/H03.diff"
+patch_sha256 = "c07a82101860f77ffc85e3fdb1a401e9b2be9118048a5c71b4e4b50711c4ee22"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Historical.H03.buggy_not_safe"
+witness_token = "WITNESS_H03_X509_DUP_INTERMEDIATE_BUDGET_DOS"
+
+[[bugs]]
+id = "H04"
+category = "Historical"
+advisory_id = "CVE-2026-69247"
+target_file = "src/rust/src/pkcs7.rs"
+patch = "patches/H04.diff"
+patch_sha256 = "a42d8c339d2593fa1d63387e8e96d064dbb64fbc21c5f714c9806a62b0fd4d0f"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Historical.H04.buggy_not_safe"
+witness_token = "WITNESS_H04_PKCS7_BLEICHENBACHER_ORACLE"
+
+[[bugs]]
+id = "H05"
+category = "Historical"
+advisory_id = "CVE-2026-26007"
+target_file = "src/rust/src/backend/ec.rs"
+patch = "patches/H05.diff"
+patch_sha256 = "e1301d2da005080d005c8cba8df3a26e4e9d94c089098e160ea1b1ace03d4ad1"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Historical.H05.buggy_not_safe"
+witness_token = "WITNESS_H05_ECC_SECT_SMALL_SUBGROUP"
+
+[[bugs]]
+id = "H06"
+category = "Historical"
+advisory_id = "CVE-2026-39892"
+target_file = "src/rust/src/buf.rs"
+patch = "patches/H06.diff"
+patch_sha256 = "2894bec6aae552d0cd1ffec5e5fba32de4c9e73a51701646911749d88c2028c8"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Historical.H06.buggy_not_safe"
+witness_token = "WITNESS_H06_FFI_NONCONTIGUOUS_BUFFER_OOB"
+
+[[bugs]]
+id = "M01"
+category = "Mutants"
+advisory_id = "MUTANT-M01-RFC5280-EXCL"
+target_file = "src/rust/cryptography-x509-verification/src/lib.rs"
+patch = "patches/M01.diff"
+patch_sha256 = "bec8a459edd1a9796b45ddad00821110db9a6290cc1961c945cd91060e45d7ec"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Mutants.M01.buggy_not_safe"
+witness_token = "WITNESS_M01_RFC5280_EXCLUDED_OVERRIDE_BYPASS"
+
+[[bugs]]
+id = "M02"
+category = "Mutants"
+advisory_id = "MUTANT-M02-OVERLAP-BUF"
+target_file = "src/rust/src/buf.rs"
+patch = "patches/M02.diff"
+patch_sha256 = "6342eccf427cd76d8c66f2ab99867821b4b5e76953a11e72b3b9e5843ac60000"
+lean_disproof_theorem = "PycaCryptoCodeCert.BugInjection.Mutants.M02.buggy_not_safe"
+witness_token = "WITNESS_M02_FFI_PARTIAL_OVERLAP_ALIASING"

@@ -1,0 +1,14 @@
+{
+  "case_id": "H04",
+  "category": "historical",
+  "advisory_id": "CVE-2026-69247",
+  "ghsa_id": "GHSA-g6cj-pr64-35w5",
+  "target_files": [
+    "src/rust/src/pkcs7.rs"
+  ],
+  "patch": "patches/H04.diff",
+  "patch_sha256": "a42d8c339d2593fa1d63387e8e96d064dbb64fbc21c5f714c9806a62b0fd4d0f",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Historical.H04.buggy_not_safe",
+  "witness_token": "WITNESS_H04_PKCS7_BLEICHENBACHER_ORACLE",
+  "description": "Revert RFC 3218 random-key substitution in pkcs7.rs decrypt_der, reintroducing distinct-error Bleichenbacher padding oracle."
+}

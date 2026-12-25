@@ -1,0 +1,125 @@
+{
+  "schema_version": "pyca-crypto-codecert-verify-all-v1",
+  "project": "PycaCryptoCodeCert",
+  "version": "1.0.0",
+  "target": "pyca/cryptography 51.0.1",
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "upstream_tag": "51.0.1",
+    "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+    "upstream_pinned_files_count": 14,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "1.5.0",
+    "constellation_core_sha256": "81612c0a66d0f6a78d5bf24e82d7f6deb6fae7819a8c57b4f40f1d01357256fc",
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "audited_public_theorems": 73,
+    "zero_axiom_theorems": 65,
+    "propext_only_theorems": 8,
+    "forbidden_axiom_count": 0,
+    "per_module_axioms": {
+      "PycaCryptoCodeCert.Proofs.X509NameConstraints": {
+        "zero_axiom": 10,
+        "propext": 1,
+        "total": 11
+      },
+      "PycaCryptoCodeCert.Proofs.X509PathBudget": {
+        "zero_axiom": 6,
+        "propext": 1,
+        "total": 7
+      },
+      "PycaCryptoCodeCert.Proofs.Pkcs7UniformError": {
+        "zero_axiom": 5,
+        "propext": 0,
+        "total": 5
+      },
+      "PycaCryptoCodeCert.Proofs.EccSubgroupAndBuffer": {
+        "zero_axiom": 7,
+        "propext": 2,
+        "total": 9
+      },
+      "PycaCryptoCodeCert.Proofs.Compositional": {
+        "zero_axiom": 3,
+        "propext": 1,
+        "total": 4
+      },
+      "PycaCryptoCodeCert.Spec.VectorSchema": {
+        "zero_axiom": 0,
+        "propext": 3,
+        "total": 3
+      },
+      "PycaCryptoCodeCert.BugInjection.Historical": {
+        "zero_axiom": 25,
+        "propext": 0,
+        "total": 25
+      },
+      "PycaCryptoCodeCert.BugInjection.Mutants": {
+        "zero_axiom": 8,
+        "propext": 0,
+        "total": 8
+      },
+      "PycaCryptoCodeCert.BugInjection.All": {
+        "zero_axiom": 1,
+        "propext": 0,
+        "total": 1
+      }
+    },
+    "challenge_ok": true,
+    "challenge_examples": 32,
+    "challenge_pins": 39,
+    "challenge_pins_zero_axiom": 34,
+    "challenge_pins_propext": 5,
+    "comparator_ok": true,
+    "palomar_kernels_passed": 5,
+    "golden_vectors_replay_ok": true,
+    "golden_vectors_sha256": "883e43946f79cca9023aa31209027f437b509a55f06e964cbd014314a02294b1",
+    "golden_vectors_total": 176,
+    "neg_controls_ok": true,
+    "neg_controls_total": 8,
+    "neg_controls_rejected": 8
+  },
+  "parity_and_exports": {
+    "parity_ok": true,
+    "total_vectors": 176,
+    "matched_vectors": 176,
+    "pearson_r": 1.0,
+    "zero_day_embargo_triggered": false,
+    "cve_reintro_ok": true,
+    "cve_reintro_passed_cases": 8,
+    "cve_reintro_live_repo_unchanged": true,
+    "live_audit_ok": true,
+    "exports_ok": true,
+    "hf_export_rows": 8,
+    "harbor_seeds": 4,
+    "hf_harbor_overlap": 0
+  },
+  "dual_tcb": {
+    "ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_loc": 62,
+    "tier2_loc": 493,
+    "proofs_loc": 1268,
+    "safe_host_loc": 3964,
+    "project_owned_total_loc": 5787,
+    "tier1_pct_project_owned": 1.0714,
+    "vendored_canon_loc": 4109,
+    "five_strata_total_loc": 9896,
+    "tier1_pct_five_strata": 0.6265,
+    "self_test_ok": true,
+    "self_test_passed": 12,
+    "self_test_total": 12
+  },
+  "text_hygiene": {
+    "ok": true,
+    "bom_count": 0,
+    "crlf_count": 0,
+    "host_path_leak_count": 0,
+    "forbidden_label_count": 0
+  },
+  "sha256sums_verified_when_present": true,
+  "failures": []
+}

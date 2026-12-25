@@ -1,0 +1,77 @@
+name: PycaCryptoCodeCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  verify-lean-rust-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify 100% LF line endings and SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files -z | xargs -0 grep -lU $'\r'; then
+            echo "CRLF detected in tracked files" >&2
+            exit 1
+          fi
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Shallow-clone pinned pyca/cryptography@51.0.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c core.autocrlf=false clone --depth 1 --branch 51.0.1 https://github.com/pyca/cryptography.git third_party/cryptography
+          test "$(git -C third_party/cryptography rev-parse HEAD)" = "0221b028c126b682abadbc37f56f6ca2a2a453f3"
+
+      - name: Install elan and Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower and replay 176 golden vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+
+      - name: Verify Rust harness (176/176 parity + 8 clean witnesses)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd harness
+          cargo fetch --locked
+          cargo test --offline --locked -- --test-threads=1
+
+      - name: Install uv and run Python 3.14 live cryptography==51.0.1 parity, lint, and pytest
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv run --no-project --python 3.14 --with ruff ruff check --no-cache scripts/ tests/ harness/
+          uv run --no-project --python 3.14 --with cryptography==51.0.1 python -B harness/test_py_parity.py
+          python3 -B scripts/trust_audit.py self-test
+          python3 -B scripts/verify_all.py --strict --no-write
+          uv run --no-project --python 3.14 --with pytest --with cryptography==51.0.1 pytest tests/ -v -p no:cacheprovider

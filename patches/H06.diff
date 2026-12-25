@@ -1,0 +1,11 @@
+--- a/src/rust/src/buf.rs
++++ b/src/rust/src/buf.rs
+@@ -67,7 +67,7 @@
+             "Buffer is not writable.",
+         ));
+     };
+-    if !buf.is_c_contiguous() {
++    if false && !buf.is_c_contiguous() {
+         return Err(pyo3::exceptions::PyBufferError::new_err(
+             "Buffer is not contiguous.",
+         ));

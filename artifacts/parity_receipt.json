@@ -1,0 +1,88 @@
+{
+  "schema_version": "pyca-crypto-codecert-parity-v1",
+  "upstream_repo": "https://github.com/pyca/cryptography",
+  "upstream_tag": "51.0.1",
+  "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+  "live_python_cryptography_version": "51.0.1",
+  "golden_vectors_sha256": "883e43946f79cca9023aa31209027f437b509a55f06e964cbd014314a02294b1",
+  "total_vectors": 176,
+  "matched_vectors": 176,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "rust_direct_crate_cases": [
+    "H01",
+    "H02",
+    "H03",
+    "M01"
+  ],
+  "rust_extracted_kernel_cases": [
+    "H04",
+    "H05",
+    "H06",
+    "M02"
+  ],
+  "python_live_wheel_cases": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "M01",
+    "M02"
+  ],
+  "per_case": {
+    "H01": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "H02": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "H03": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "H04": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "H05": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "H06": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "M01": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    },
+    "M02": {
+      "total": 22,
+      "matched": 22,
+      "accept": 11,
+      "reject": 11
+    }
+  },
+  "mismatches": [],
+  "zero_day_embargo_triggered": false,
+  "ok": true,
+  "verdict": "PASS_EXACT_PARITY"
+}

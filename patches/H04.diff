@@ -1,0 +1,28 @@
+--- a/src/rust/src/pkcs7.rs
++++ b/src/rust/src/pkcs7.rs
+@@ -309,6 +309,7 @@
+             // content decryption error.
+             let padding = types::PKCS1V15.get(py)?.call0()?;
+             let random_key = crate::backend::rand::get_rand_bytes(py, key_size)?;
++            let _ = random_key;
+             let key = match private_key.call_method1(
+                 pyo3::intern!(py, "decrypt"),
+                 (recipient_info.encrypted_key, &padding),
+@@ -318,14 +319,11 @@
+                     if key.as_bytes().len() == key_size {
+                         key
+                     } else {
+-                        random_key
++                        return Err(CryptographyError::from(
++                            pyo3::exceptions::PyValueError::new_err("Invalid key size"),
++                        ));
+                     }
+                 }
+-                // A ValueError here is entirely attacker controlled (invalid
+-                // padding, or an encrypted key of the wrong length) and must
+-                // stay silent. Any other exception reflects a caller mistake
+-                // rather than the contents of the message.
+-                Err(e) if e.is_instance_of::<pyo3::exceptions::PyValueError>(py) => random_key,
+                 Err(e) => return Err(e.into()),
+             };
+ 

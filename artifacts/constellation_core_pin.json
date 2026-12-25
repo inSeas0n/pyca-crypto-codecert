@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "package": "ConstellationCore",
+  "version": "1.5.0",
+  "tag": "v1.5.0",
+  "tag_commit": "a48bb7a7f45f06b4008528ef8910ff870c16e7d2",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "bytes": 225993,
+  "loc": 5019,
+  "sha256": "81612c0a66d0f6a78d5bf24e82d7f6deb6fae7819a8c57b4f40f1d01357256fc",
+  "pillars_consumed": [
+    "ConstellationCore.CertComb",
+    "ConstellationCore.Protocol",
+    "ConstellationCore.ByteSec",
+    "ConstellationCore.MemLayout",
+    "ConstellationCore.PairwiseWitness"
+  ],
+  "anti_goodhart_policy": "Excluded verbatim from project-owned Tier-1 denominator; reported transparently in Stratum 5 of 5-strata repo sum."
+}

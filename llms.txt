@@ -1,0 +1,17 @@
+# PycaCryptoCodeCert — Pure-Init Lean 4.37.0 & Rust+Python Verification of pyca/cryptography v51.0.1
+> Real-code formal verification and 8/8 BugInjection (6 CVEs + 2 mutants) campaign targeting pyca/cryptography@51.0.1 (commit 0221b028c126b682abadbc37f56f6ca2a2a453f3, Apache-2.0 / BSD-3-Clause), consuming verbatim ConstellationCore v1.5.0 (CertComb, Protocol, ByteSec, MemLayout, PairwiseWitness).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent research; not affiliated with pyca, OpenSSL, Google/DeepMind/Alphabet, Springer Nature, or Kaggle.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 41 positive modules (40 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 99/99 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 73 project public theorems (65 `[]`, 8 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 254 canon = 327 public total
+- Palomar `lean/Challenge.lean`: 32 `example`s, 39 `#guard_msgs` pins (34 `[]`, 5 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live Rust + Python `cryptography==51.0.1` parity: 176/176 vectors (88 accept / 88 reject, `r = 1.0`, `#![forbid(unsafe_code)]`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`, `auto_embargo_latched = false`)
+- `BugInjection/` & TempDir CVE-reintro: 8/8 disproved (`0 sorry`) & 8/8 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`; 4 direct crate `cryptography-x509-verification` + 4 `build.rs`-extracted Rust guards)
+- Anti-Goodhart Dual TCB (53 files): Tier-1 62 LOC (`1.0714% <= 5.00%` of 5,787 project LOC) + Tier-2 493 + Proofs 1,268 + Host 3,964 = 5,787; + 4,109 vendor excluded = 9,896 full (`0.6265%`)
+- Controls & exports: 8/8 lowercase `lean/neg/neg_*.lean` fail (`rc = 1`); 12/12 `trust_audit` self-tests; 14 pinned upstream files; 8 HF rows + 4 disjoint Harbor seeds (`S1`-`S4`, 0 overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/PycaCryptoCodeCert/Spec/SecuritySpec.lean`: Palomar pins (32 examples, 39 pins) & 62-LOC Tier-1 spec (`H01`-`H06`, `M01`-`M02`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / hybrid Rust+Python audit
+- `scripts/verify_all.py`, `comparator.json`, `comparator/pyca_crypto.json`, `formalization.yaml`, `SECURITY.md`: Deterministic verifier, Palomar v0.4 metadata & disclosure policy

@@ -1,0 +1,14 @@
+{
+  "case_id": "M01",
+  "category": "mutants",
+  "advisory_id": "MUTANT-M01-RFC5280-EXCL",
+  "ghsa_id": null,
+  "target_files": [
+    "src/rust/cryptography-x509-verification/src/lib.rs"
+  ],
+  "patch": "patches/M01.diff",
+  "patch_sha256": "bec8a459edd1a9796b45ddad00821110db9a6290cc1961c945cd91060e45d7ec",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Mutants.M01.buggy_not_safe",
+  "witness_token": "WITNESS_M01_RFC5280_EXCLUDED_OVERRIDE_BYPASS",
+  "description": "Mutate NameChain::evaluate_constraints so excludedSubtrees is skipped whenever permittedSubtrees is present, violating RFC 5280 \u00a74.2.1.10."
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "M02",
+  "category": "mutants",
+  "advisory_id": "MUTANT-M02-OVERLAP-BUF",
+  "ghsa_id": null,
+  "target_files": [
+    "src/rust/src/buf.rs"
+  ],
+  "patch": "patches/M02.diff",
+  "patch_sha256": "6342eccf427cd76d8c66f2ab99867821b4b5e76953a11e72b3b9e5843ac60000",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Mutants.M02.buggy_not_safe",
+  "witness_token": "WITNESS_M02_FFI_PARTIAL_OVERLAP_ALIASING",
+  "description": "Mutate check_no_overlap in src/rust/src/buf.rs to detect only exact identical spans, silently accepting partial overlaps [0,16) vs [4,20)."
+}

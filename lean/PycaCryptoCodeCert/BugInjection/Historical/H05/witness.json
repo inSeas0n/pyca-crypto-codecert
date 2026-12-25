@@ -1,0 +1,14 @@
+{
+  "case_id": "H05",
+  "category": "historical",
+  "advisory_id": "CVE-2026-26007",
+  "ghsa_id": "GHSA-r6ph-v2qm-q3c2",
+  "target_files": [
+    "src/rust/src/backend/ec.rs"
+  ],
+  "patch": "patches/H05.diff",
+  "patch_sha256": "e1301d2da005080d005c8cba8df3a26e4e9d94c089098e160ea1b1ace03d4ad1",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Historical.H05.buggy_not_safe",
+  "witness_token": "WITNESS_H05_ECC_SECT_SMALL_SUBGROUP",
+  "description": "Revert cofactor-1 / subgroup guard in ECPublicKey::new, permitting unvalidated small-subgroup SECT public keys."
+}

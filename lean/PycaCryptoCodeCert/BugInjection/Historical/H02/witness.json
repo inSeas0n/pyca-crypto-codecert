@@ -1,0 +1,14 @@
+{
+  "case_id": "H02",
+  "category": "historical",
+  "advisory_id": "CVE-2026-34073",
+  "ghsa_id": "GHSA-m959-cc7f-wv43",
+  "target_files": [
+    "src/rust/cryptography-x509-verification/src/types.rs"
+  ],
+  "patch": "patches/H02.diff",
+  "patch_sha256": "97e7990edeecd33bb00394ca57d0a927217b3d05ca0596e81d7c9f1a2b9283db",
+  "lean_disproof_theorem": "PycaCryptoCodeCert.BugInjection.Historical.H02.buggy_not_safe",
+  "witness_token": "WITNESS_H02_X509_WILDCARD_EXCLUDED_PEER_BYPASS",
+  "description": "Revert DNSConstraint::excludes wildcard overlap check so excluded bar.example.com misses wildcard SAN *.example.com."
+}

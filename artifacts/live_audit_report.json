@@ -1,0 +1,75 @@
+{
+  "schema_version": "pyca-crypto-live-audit-v1",
+  "upstream_repo": "https://github.com/pyca/cryptography",
+  "upstream_tag": "51.0.1",
+  "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+  "upstream_checkout_present": true,
+  "ok": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "auto_embargo_latched": false,
+  "unpatched_defects_found": 0,
+  "fixes_verified_present": 8,
+  "surface_checks_passed": 8,
+  "surface_checks_total": 8,
+  "pin_complete": true,
+  "pinned_files_count": 14,
+  "ghsa_patched_verified": true,
+  "checks": {
+    "H01": {
+      "advisory": "CVE-2026-69248",
+      "file": "src/rust/cryptography-x509-verification/src/types.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "H02": {
+      "advisory": "CVE-2026-34073",
+      "file": "src/rust/cryptography-x509-verification/src/types.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "H03": {
+      "advisory": "CVE-2026-69249",
+      "file": "src/rust/cryptography-x509-verification/src/lib.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "H04": {
+      "advisory": "CVE-2026-69247",
+      "file": "src/rust/src/pkcs7.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "H05": {
+      "advisory": "CVE-2026-26007",
+      "file": "src/rust/src/backend/ec.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "H06": {
+      "advisory": "CVE-2026-39892",
+      "file": "src/rust/src/buf.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "M01": {
+      "advisory": "MUTANT-M01-RFC5280-EXCL",
+      "file": "src/rust/cryptography-x509-verification/src/lib.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    },
+    "M02": {
+      "advisory": "MUTANT-M02-OVERLAP-BUF",
+      "file": "src/rust/src/buf.rs",
+      "pinned": true,
+      "markers_matched": true,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+--- a/src/rust/cryptography-x509-verification/src/types.rs
++++ b/src/rust/cryptography-x509-verification/src/types.rs
+@@ -189,7 +189,7 @@
+     pub fn permits(&self, pattern: &DNSPattern<'_>) -> bool {
+         match pattern {
+             DNSPattern::Exact(name) => self.contains(name),
+-            DNSPattern::Wildcard(base) => self.contains(base),
++            DNSPattern::Wildcard(base) => pattern.matches(&self.0) || self.contains(base),
+         }
+     }
+ 
