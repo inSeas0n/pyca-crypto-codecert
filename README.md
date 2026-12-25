@@ -12,6 +12,8 @@
 
 # PycaCryptoCodeCert
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25635940.svg)](https://doi.org/10.5281/zenodo.25635940)
+
 **Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0` `sorry`, `0` `native_decide`, axioms `<= {propext}`) & Rust+Python Real-Code Formal Verification Suite for [`pyca/cryptography@51.0.1`](https://github.com/pyca/cryptography/tree/51.0.1)** (`commit 0221b028c126b682abadbc37f56f6ca2a2a453f3`, `Apache-2.0 OR BSD-3-Clause`).
 
 > **Attribution & Non-Affiliation:** Authored by **Jordan D. Endres** (`Independent Researcher`, Madison, WI; ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X); [`jordanendres.com`](https://jordanendres.com)) with AI assistance from **Gemini 4 Neon (XHigh)** (Antigravity). All Lean 4.37.0 proofs, `BugInjection/` disproofs, negative controls, Rust+Python differential parity checks, isolated `TemporaryDirectory()` CVE-reintroduction runs, and 5-kernel Palomar replays were independently machine-checked (`0 B` GPU). Independent personal research; **not affiliated with, endorsed by, or sponsored by** the Python Cryptographic Authority (`pyca`), OpenSSL, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle.

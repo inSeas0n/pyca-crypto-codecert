@@ -3,6 +3,14 @@ message: "If you use PycaCryptoCodeCert or its BugInjection disproof and Rust+Py
 title: "PycaCryptoCodeCert: Pure-Init Lean 4.37.0 & Rust+Python Real-Code Formal Verification Suite for pyca/cryptography v51.0.1"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25635940"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25635940"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25635939"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
