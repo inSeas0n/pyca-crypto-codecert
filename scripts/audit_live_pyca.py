@@ -91,7 +91,7 @@ def run_live_audit(repo: Path) -> dict[str, Any]:
             "upstream_checkout_present": False,
             "ok": False,
             "status": "FAIL_UPSTREAM_CHECKOUT_MISSING",
-            "auto_embargo_latched": False,
+            "auto_embargo_latched": True,
             "unpatched_defects_found": 0,
             "fixes_verified_present": 0,
             "surface_checks_passed": 0,

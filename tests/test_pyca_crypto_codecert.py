@@ -303,28 +303,64 @@ def test_cve_reintro_and_hf_harbor_exports() -> None:
     for s in seeds["seeds"]:
         assert s["ghsa_id"] is None
 
-    # ESC-03 hard negative: latched embargo MUST write 0 rows and raise fail-closed
+    # ESC-03 hard negatives: live run_live_audit (missing & unpatched) + direct CLI without PYTHONPATH
     from scripts.emit_exports import build_hf_export
 
     with tempfile.TemporaryDirectory(prefix="pyca_hf_embargo_") as td:
         tmp_repo = Path(td)
         (tmp_repo / "artifacts").mkdir(parents=True)
-        raised = False
+        # 1) Missing upstream checkout via real run_live_audit (no mock override)
+        raised_missing = False
         try:
-            build_hf_export(
-                tmp_repo,
-                reintro,
-                live_audit={"auto_embargo_latched": True, "unpatched_defects_found": 1},
-            )
+            build_hf_export(tmp_repo, reintro)
         except RuntimeError as exc:
             assert "EMBARGO_LATCHED" in str(exc)
-            raised = True
-        assert raised is True
+            raised_missing = True
+        assert raised_missing is True
         latched_out = json.loads((tmp_repo / "artifacts" / "hf_bug_injection_export.json").read_text(encoding="utf-8"))
         assert latched_out["row_count"] == 0
         assert latched_out["rows"] == []
         assert latched_out["auto_embargo_latched"] is True
         assert latched_out["embargo_status"] == "embargo_unpatched_or_missing"
+
+        # 2) Unpatched upstream checkout via direct CLI without PYTHONPATH
+        (tmp_repo / "third_party" / "cryptography").mkdir(parents=True)
+        (tmp_repo / "artifacts" / "upstream_pin.json").write_text(
+            json.dumps({"pinned_files_count": 0, "files": {}, "file_sha256": {}}),
+            encoding="utf-8",
+        )
+        (tmp_repo / "artifacts" / "cve_reintro_spec.json").write_text(
+            (REPO_ROOT / "artifacts" / "cve_reintro_spec.json").read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+        (tmp_repo / "patches").mkdir(parents=True)
+        for pfile in (REPO_ROOT / "patches").glob("*.diff"):
+            (tmp_repo / "patches" / pfile.name).write_bytes(pfile.read_bytes())
+        raw_reintro = tmp_repo / "raw_reintro.json"
+        raw_reintro.write_text(json.dumps(reintro), encoding="utf-8")
+        cli_env = base_env()
+        cli_env.pop("PYTHONPATH", None)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(REPO_ROOT / "scripts" / "emit_exports.py"),
+                "--repo",
+                str(tmp_repo),
+                "--raw-cve-reintro",
+                str(raw_reintro),
+            ],
+            cwd=str(REPO_ROOT),
+            env=cli_env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 2, f"Expected rc=2, got {proc.returncode}: {proc.stderr}"
+        assert "EMBARGO_LATCHED" in proc.stderr
+        cli_out = json.loads((tmp_repo / "artifacts" / "hf_bug_injection_export.json").read_text(encoding="utf-8"))
+        assert cli_out["row_count"] == 0
+        assert cli_out["auto_embargo_latched"] is True
 
 
 def test_hygiene_zero_leaks_and_ux_budgets() -> None:

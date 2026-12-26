@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Anti-Goodhart Dual-TCB boundary auditor and 12/12 hard-negative self-test for PycaCryptoCodeCert.
+"""Anti-Goodhart Dual-TCB boundary auditor and 14/14 hard-negative self-test for PycaCryptoCodeCert.
 
 Enforces:
 - 4-strata project-owned partition (strictly excluding vendored ConstellationCoreSingle.lean):
@@ -11,7 +11,8 @@ Enforces:
 - Stratum 5 (Vendored Shared Proof Canon): lean/Vendor/ConstellationCoreSingle.lean (`v1.5.0`)
   STRICTLY EXCLUDED from both Tier-1 numerator and denominator.
 - String/raw-string/char/nested-comment-aware Rust lexer enforcing `#![forbid(unsafe_code)]`,
-  primed-ident/char-literal-aware Lean scanner, and zero-exemption Python `tokenize` scanner.
+  primed-ident/char-literal/interpolation-aware Lean scanner (`s!"{...}"`/`m!"{...}"`), and
+  zero-exemption Python `ast.parse`/`ast.walk` scanner.
 """
 
 from __future__ import annotations
@@ -128,20 +129,20 @@ def strip_lean_comments(src: str) -> str:
 
 
 def strip_lean_literals_for_scan(code: str) -> str:
-    """Mask Lean double-quoted strings and char literals while preserving `s!\"{...}\"` interpolations."""
+    """Mask Lean double-quoted strings and char literals while preserving `s!\"{...}\"`/`m!\"{...}\"` interpolations."""
     out: list[str] = []
     i, n = 0, len(code)
     while i < n:
         ch = code[i]
-        # Interpolated string `s!"..."`: mask literal text, keep `{...}` executable expressions!
+        # Interpolated strings `s!"..."` and `m!"..."`: mask literal text, keep `{...}` executable expressions!
         if (
-            ch == "s"
+            ch in ("s", "m")
             and i + 2 < n
             and code[i + 1] == "!"
             and code[i + 2] == '"'
             and (i == 0 or not _is_lean_ident_char(code[i - 1]))
         ):
-            out.append('s!"')
+            out.append(f'{ch}!"')
             i += 3
             while i < n:
                 if code[i] == "\\" and i + 1 < n:
@@ -308,11 +309,19 @@ def scan_python_forbidden_calls(src: str) -> list[str]:
             for alias in node.names:
                 local = alias.asname or alias.name
                 func_aliases[local] = f"{node.module}.{alias.name}"
-        elif isinstance(node, ast.Assign) and isinstance(node.value, ast.Name):
-            if node.value.id in PY_FORBIDDEN_CALLS:
+        elif isinstance(node, ast.Assign):
+            if isinstance(node.value, ast.Name) and node.value.id in PY_FORBIDDEN_CALLS:
                 for tgt in node.targets:
                     if isinstance(tgt, ast.Name):
                         func_aliases[tgt.id] = node.value.id
+            elif isinstance(node.value, ast.Attribute) and isinstance(node.value.value, ast.Name):
+                mod = mod_aliases.get(node.value.value.id, node.value.value.id)
+                if (mod, node.value.attr) in PY_FORBIDDEN_ATTRS or (
+                    mod == "builtins" and node.value.attr in PY_FORBIDDEN_CALLS
+                ):
+                    for tgt in node.targets:
+                        if isinstance(tgt, ast.Name):
+                            func_aliases[tgt.id] = f"{mod}.{node.value.attr}"
 
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
@@ -324,8 +333,10 @@ def scan_python_forbidden_calls(src: str) -> list[str]:
             elif fn.id in func_aliases:
                 resolved = func_aliases[fn.id]
                 parts = resolved.split(".")
-                if resolved in PY_FORBIDDEN_CALLS or (
-                    len(parts) == 2 and (parts[0], parts[1]) in PY_FORBIDDEN_ATTRS
+                if (
+                    resolved in PY_FORBIDDEN_CALLS
+                    or (len(parts) == 2 and (parts[0], parts[1]) in PY_FORBIDDEN_ATTRS)
+                    or (len(parts) == 2 and parts[0] == "builtins" and parts[1] in PY_FORBIDDEN_CALLS)
                 ):
                     found.add(resolved)
         elif isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name):
@@ -582,15 +593,18 @@ def run_hard_negative_self_tests() -> dict[str, Any]:
     hits12, _ = scan_rust_unsafe("#![forbid(unsafe_code)]\nfn f() { let q = '\"'; unsafe { } }\n")
     checks["reject_rust_unsafe_after_quote_char_literal"] = len(hits12) > 0
 
-    # 13. Lean interpolated string `s!"{sorry}"` MUST catch executable `sorry` inside `{...}`
+    # 13. Lean interpolated string `s!"{sorry}"` / `m!"{sorry}"` MUST catch executable `sorry`
     checks["reject_lean_interpolated_sorry"] = (
         "sorry" in scan_lean_holes('def leak : String := s!"val={sorry}"\n')
+        and "sorry" in scan_lean_holes('def leak2 := m!"val={sorry}"\n')
     )
 
-    # 14. Python AST aliased forbidden call (`import os as _o; _o.system(...)` & `f = eval; f(...)`)
+    # 14. Python AST aliased forbidden call (`import os as _o`, `f = eval`, `from builtins`, `f = os.system`)
     checks["reject_python_ast_aliased_forbidden_calls"] = (
         "os.system" in scan_python_forbidden_calls('import os as _o\n_o.system("echo hi")\n')
         and "eval" in scan_python_forbidden_calls('f = eval\nf("1+1")\n')
+        and "builtins.eval" in scan_python_forbidden_calls('from builtins import eval as e\ne("1+1")\n')
+        and "os.system" in scan_python_forbidden_calls('import os\nf = os.system\nf("echo hi")\n')
     )
 
     passed_n = sum(1 for v in checks.values() if v)
@@ -612,7 +626,7 @@ def main(argv: list[str] | None = None) -> int:
     p_b.add_argument("--repo", default="", help="Repository root")
     p_b.add_argument("--write", default="", help="Optional JSON output path")
     p_b.add_argument("--tier1-cap-pct", type=float, default=5.0)
-    sub.add_parser("self-test", help="Run 12 hard-negative scanner & Anti-Goodhart self-tests")
+    sub.add_parser("self-test", help="Run 14 hard-negative scanner & Anti-Goodhart self-tests")
     args = ap.parse_args(argv)
 
     if args.cmd == "self-test":

@@ -30,7 +30,7 @@
 | **Negative Controls (`lean/neg/`)** | **8/8** lowercase `neg_01..08_*.lean` genuinely refuted (`rc = 1` on `decide`) | `lean/neg/neg_*.lean` |
 | **Live Rust + Python `51.0.1` Parity** | **176/176** Lean-emitted golden vectors (**88** accept + **88** reject, `agreement_rate = 1.0`, `pearson_r = 1.0`, `#![forbid(unsafe_code)]`) | `artifacts/golden_vectors.json`, `artifacts/parity_receipt.json` |
 | **Isolated TempDir CVE-Reintro** | **8/8** `PASS_BUG_CAUGHT` (`6` 2026 CVEs + `2` mutants, `live_repo_unchanged = true`, `0` mirages, `0` compile errors) | `artifacts/rc_cve_reintro_receipt.json`, `patches/*.diff` |
-| **Anti-Goodhart Dual TCB** | **1.0507%** Tier-1 (`62 / 5,901` project-owned LOC, vendor `4,109` LOC strictly excluded); **0.6194%** full-repo (`62 / 10,010` LOC) | `artifacts/trust_boundary_report.json`, `docs/TRUSTED_BASE.md` |
+| **Anti-Goodhart Dual TCB** | **1.0410%** Tier-1 (`62 / 5,956` project-owned LOC, vendor `4,109` LOC strictly excluded); **0.6160%** full-repo (`62 / 10,065` LOC) | `artifacts/trust_boundary_report.json`, `docs/TRUSTED_BASE.md` |
 | **Live Upstream Audit & Scanner Self-Test** | `CLEAR_PUBLIC_PATCHED_UPSTREAM`, `auto_embargo_latched = false`, `0` unpatched defects, **14/14** hard-negative self-tests, **14** pinned files | `artifacts/live_audit_report.json`, `artifacts/upstream_pin.json` |
 
 ---

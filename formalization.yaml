@@ -25,9 +25,9 @@ project:
     against BOTH live Rust (`#![forbid(unsafe_code)]`) and live Python `cryptography==51.0.1`
     (`agreement_rate = 1.0`, `pearson_r = 1.0`, `zero_day_embargo_triggered = false`), catches 8/8
     historical/mutant reversions in isolated `TemporaryDirectory()` runs (`live_repo_unchanged =
-    true`), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.0507% (62 / 5,901
-    project-owned LOC excluding 4,109 LOC vendored canon; 10,010 full-repo LOC, full-repo ratio
-    0.6194%). Independently replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`,
+    true`), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.0410% (62 / 5,956
+    project-owned LOC excluding 4,109 LOC vendored canon; 10,065 full-repo LOC, full-repo ratio
+    0.6160%). Independently replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`,
     `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
   authors:
     - "Jordan D. Endres"

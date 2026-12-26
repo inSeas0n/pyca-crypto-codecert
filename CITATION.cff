@@ -48,8 +48,8 @@ abstract: >-
   negative controls, 176/176 live Rust (#![forbid(unsafe_code)]) + Python cryptography==51.0.1
   differential parity vectors (r = 1.0, CLEAR_PUBLIC_PATCHED_UPSTREAM, auto_embargo_latched =
   false), 8/8 isolated TempDir CVE-reintroduction kills (live_repo_unchanged = true), and an
-  Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.0507% (62 / 5,901 project-owned LOC;
-  0.6194% across 10,010 full-repo LOC including 4,109 LOC vendored canon). Independent personal
+  Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.0410% (62 / 5,956 project-owned LOC;
+  0.6160% across 10,065 full-repo LOC including 4,109 LOC vendored canon). Independent personal
   research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); not
   affiliated with, endorsed by, or sponsored by the Python Cryptographic Authority (pyca),
   OpenSSL, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or

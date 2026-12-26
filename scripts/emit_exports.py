@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 HARBOR_SEEDS: list[dict[str, Any]] = [
     {
@@ -145,7 +147,13 @@ def build_hf_export(
     from scripts.audit_live_pyca import run_live_audit
 
     audit = live_audit if live_audit is not None else run_live_audit(repo)
-    if bool(audit.get("auto_embargo_latched")) or int(audit.get("unpatched_defects_found", 0)) > 0:
+    should_latch = (
+        bool(audit.get("auto_embargo_latched"))
+        or int(audit.get("unpatched_defects_found", 0)) > 0
+        or audit.get("upstream_checkout_present") is False
+        or audit.get("ok") is False
+    )
+    if should_latch:
         latched_payload = {
             "schema_version": "codecert-hf-bug-injection-v1.4",
             "project": "PycaCryptoCodeCert",
@@ -160,6 +168,7 @@ def build_hf_export(
             "row_count": 0,
             "rows": [],
         }
+        (repo / "artifacts").mkdir(parents=True, exist_ok=True)
         (repo / "artifacts" / "hf_bug_injection_export.json").write_text(
             json.dumps(latched_payload, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
