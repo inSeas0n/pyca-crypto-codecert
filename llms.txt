@@ -1,7 +1,7 @@
 # PycaCryptoCodeCert — Pure-Init Lean 4.37.0 & Rust+Python Verification of pyca/cryptography v51.0.1
 > Real-code formal verification and 8/8 BugInjection (6 CVEs + 2 mutants) campaign targeting pyca/cryptography@51.0.1 (commit 0221b028c126b682abadbc37f56f6ca2a2a453f3, Apache-2.0 / BSD-3-Clause), consuming verbatim ConstellationCore v1.5.0 (CertComb, Protocol, ByteSec, MemLayout, PairwiseWitness).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent research; not affiliated with pyca, OpenSSL, Google/DeepMind/Alphabet, Springer Nature, or Kaggle.
-> DOI (`v1.0.0`): https://doi.org/10.5281/zenodo.25635940 | Concept: https://doi.org/10.5281/zenodo.25635939
+> DOI (`v1.0.1`): https://doi.org/10.5281/zenodo.25647551 | Concept: https://doi.org/10.5281/zenodo.25635939
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 41 positive modules (40 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 99/99 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
