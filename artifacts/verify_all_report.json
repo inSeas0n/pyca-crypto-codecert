@@ -1,7 +1,7 @@
 {
   "schema_version": "pyca-crypto-codecert-verify-all-v1",
   "project": "PycaCryptoCodeCert",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "target": "pyca/cryptography 51.0.1",
   "ok": true,
   "verdict": "PASS_ALL_VERIFIED",
@@ -103,15 +103,15 @@
     "tier1_loc": 62,
     "tier2_loc": 493,
     "proofs_loc": 1268,
-    "safe_host_loc": 3964,
-    "project_owned_total_loc": 5787,
-    "tier1_pct_project_owned": 1.0714,
+    "safe_host_loc": 4078,
+    "project_owned_total_loc": 5901,
+    "tier1_pct_project_owned": 1.0507,
     "vendored_canon_loc": 4109,
-    "five_strata_total_loc": 9896,
-    "tier1_pct_five_strata": 0.6265,
+    "five_strata_total_loc": 10010,
+    "tier1_pct_five_strata": 0.6194,
     "self_test_ok": true,
-    "self_test_passed": 12,
-    "self_test_total": 12
+    "self_test_passed": 14,
+    "self_test_total": 14
   },
   "text_hygiene": {
     "ok": true,

@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -135,7 +136,37 @@ def sanitize_cve_reintro(repo: Path, raw_receipt_path: Path) -> dict[str, Any]:
     }
 
 
-def build_hf_export(repo: Path, reintro: dict[str, Any]) -> dict[str, Any]:
+def build_hf_export(
+    repo: Path,
+    reintro: dict[str, Any],
+    *,
+    live_audit: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    from scripts.audit_live_pyca import run_live_audit
+
+    audit = live_audit if live_audit is not None else run_live_audit(repo)
+    if bool(audit.get("auto_embargo_latched")) or int(audit.get("unpatched_defects_found", 0)) > 0:
+        latched_payload = {
+            "schema_version": "codecert-hf-bug-injection-v1.4",
+            "project": "PycaCryptoCodeCert",
+            "language": "rust",
+            "domain": "rust_python_crypto_pki",
+            "upstream_repo": "https://github.com/pyca/cryptography",
+            "upstream_tag": "51.0.1",
+            "upstream_commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+            "license": "MIT",
+            "auto_embargo_latched": True,
+            "embargo_status": "embargo_unpatched_or_missing",
+            "row_count": 0,
+            "rows": [],
+        }
+        (repo / "artifacts" / "hf_bug_injection_export.json").write_text(
+            json.dumps(latched_payload, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        raise RuntimeError(
+            "EMBARGO_LATCHED: auto_embargo_latched=True; emitted 0 rows and aborted fail-closed"
+        )
+
     spec = json.loads((repo / "artifacts" / "cve_reintro_spec.json").read_text(encoding="utf-8"))
     verdict_by_id = {c["case_id"]: c["verdict"] for c in reintro["cases"]}
     rows: list[dict[str, Any]] = []
@@ -234,7 +265,11 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(reintro, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
-    hf = build_hf_export(repo, reintro)
+    try:
+        hf = build_hf_export(repo, reintro)
+    except RuntimeError as exc:
+        print(f"FAIL_CLOSED: {exc}", file=sys.stderr)
+        return 2
     (repo / "artifacts" / "hf_bug_injection_export.json").write_text(
         json.dumps(hf, indent=2) + "\n", encoding="utf-8", newline="\n"
     )

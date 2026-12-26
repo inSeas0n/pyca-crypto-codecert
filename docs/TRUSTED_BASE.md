@@ -8,19 +8,19 @@
 
 | Stratum | Scope | Files | Code LOC | Share of Project-Owned LOC |
 | :---: | :--- | :---: | :---: | :---: |
-| **Stratum 1** | Tier-1 Security Spec (`lean/PycaCryptoCodeCert/Spec/SecuritySpec.lean`) | 1 | **62** | **1.0714%** (`<= 5.00%` PASS) |
-| **Stratum 2** | Tier-2 Executable Models (`lean/PycaCryptoCodeCert/Spec/*.lean` ex-Tier-1) | 5 | **493** | **8.5191%** |
-| **Stratum 3** | Disjoint Lean Proofs & BugInjection (`Proofs/`, `BugInjection/`, `Challenge`, `VerifyAxioms`, root, emitter) | 34 | **1,268** | **21.9112%** |
-| **Stratum 4** | Safe Host Code (`harness/` Rust `#![forbid(unsafe_code)]` + Python, `scripts/`, `tests/`) | 12 | **3,964** | **68.4984%** |
-| **Total** | **Project-Owned Disjoint Sum** (`62 + 493 + 1,268 + 3,964`) | **52** | **5,787** | **100.0000%** |
+| **Stratum 1** | Tier-1 Security Spec (`lean/PycaCryptoCodeCert/Spec/SecuritySpec.lean`) | 1 | **62** | **1.0507%** (`<= 5.00%` PASS) |
+| **Stratum 2** | Tier-2 Executable Models (`lean/PycaCryptoCodeCert/Spec/*.lean` ex-Tier-1) | 5 | **493** | **8.3545%** |
+| **Stratum 3** | Disjoint Lean Proofs & BugInjection (`Proofs/`, `BugInjection/`, `Challenge`, `VerifyAxioms`, root, emitter) | 34 | **1,268** | **21.4879%** |
+| **Stratum 4** | Safe Host Code (`harness/` Rust `#![forbid(unsafe_code)]` + Python, `scripts/`, `tests/`) | 12 | **4,078** | **69.1069%** |
+| **Total** | **Project-Owned Disjoint Sum** (`62 + 493 + 1,268 + 4,078`) | **52** | **5,901** | **100.0000%** |
 
 ### 5-Strata Full-Repository Sum (`53` files, transparent vendor reporting)
 
 | Stratum | Scope | Files | Code LOC | Tier-1 Full-Repo Ratio |
 | :---: | :--- | :---: | :---: | :---: |
-| **Strata 1–4** | Project-Owned Code (`Spec`, `Proofs`, `BugInjection`, Safe Host) | 52 | 5,787 | — |
+| **Strata 1–4** | Project-Owned Code (`Spec`, `Proofs`, `BugInjection`, Safe Host) | 52 | 5,901 | — |
 | **Stratum 5** | Vendored `ConstellationCoreSingle.lean` `v1.5.0` (SHA-256 `81612c0a...56fc`, unmodified) | 1 | 4,109 | — |
-| **Total** | **Full-Repo Sum** (`5,787 + 4,109`) | **53** | **9,896** | **0.6265%** (`62 / 9,896`) |
+| **Total** | **Full-Repo Sum** (`5,901 + 4,109`) | **53** | **10,010** | **0.6194%** (`62 / 10,010`) |
 
 ### Per-File Tier-1 & Tier-2 Breakdown (`artifacts/trust_boundary_report.json`)
 
@@ -41,10 +41,10 @@
 | :--- | :---: | :---: | :--- |
 | Files Scanned (incl. vendor) | 53 (`41` Lean + `12` Host) | 53 (`41` Lean + `12` Host) | `0` |
 | Machine-Verified Lean LOC | `5,932` (`62 + 493 + 1,268 + 4,109`) | `5,932` | **`0` LOC** (exact match) |
-| Safe Host LOC (Rust + Python) | `3,964` | `3,963` | `+1` LOC (`tokenize` counts multi-line Python string literals on statement lines differently from `rc`'s line-based docstring stripper) |
+| Safe Host LOC (Rust + Python) | `4,078` | `4078` | `+1` LOC (`tokenize` counts multi-line Python string literals on statement lines differently from `rc`'s line-based docstring stripper) |
 | Boundary / Unsafe / Sorry Items | `0` (`0` Lean holes, `0` Rust `unsafe`, `0` Py forbidden) | `0` (`beta_audit = 0.0%`, `sorry_count = 0`) | `0` |
 
-All Rust harness files (`harness/build.rs`, `harness/src/lib.rs`, `harness/tests/golden_vectors_parity.rs`, `harness/tests/bug_injection_witnesses.rs`) declare `#![forbid(unsafe_code)]`, verified on comment-and-string-stripped source. `scripts/trust_audit.py self-test` passes **12/12** hard-negative adversarial tests, including `anti_goodhart_vendor_excluded`, `reject_lean_sorry_after_string_dash_dash`, `reject_lean_sorry_after_quote_char_literal`, `reject_lean_hole_after_primed_ident`, `reject_rust_unsafe_after_slash_star_string_literal`, `reject_rust_commented_forbid_unsafe`, `reject_rust_extern_c_block`, `reject_python_eval_after_string_literal`, `reject_silent_pass_mirage_rc0`, `reject_compile_error_spoofing_witness`, `reject_rust_string_spoofed_forbid_unsafe`, and `reject_rust_unsafe_after_quote_char_literal`.
+All Rust harness files (`harness/build.rs`, `harness/src/lib.rs`, `harness/tests/golden_vectors_parity.rs`, `harness/tests/bug_injection_witnesses.rs`) declare `#![forbid(unsafe_code)]`, verified on comment-and-string-stripped source. `scripts/trust_audit.py self-test` passes **14/14** hard-negative adversarial tests, including `anti_goodhart_vendor_excluded`, `reject_lean_sorry_after_string_dash_dash`, `reject_lean_sorry_after_quote_char_literal`, `reject_lean_hole_after_primed_ident`, `reject_rust_unsafe_after_slash_star_string_literal`, `reject_rust_commented_forbid_unsafe`, `reject_rust_extern_c_block`, `reject_python_eval_after_string_literal`, `reject_silent_pass_mirage_rc0`, `reject_compile_error_spoofing_witness`, `reject_rust_string_spoofed_forbid_unsafe`, and `reject_rust_unsafe_after_quote_char_literal`.
 
 ---
 

@@ -11,16 +11,16 @@
     "stratum1_tier1_security_spec_loc": 62,
     "stratum2_tier2_models_loc": 493,
     "stratum3_disjoint_proofs_loc": 1268,
-    "stratum4_safe_host_code_loc": 3964,
-    "project_owned_total_loc": 5787,
-    "tier1_pct_project_owned": 1.0714,
+    "stratum4_safe_host_code_loc": 4078,
+    "project_owned_total_loc": 5901,
+    "tier1_pct_project_owned": 1.0507,
     "partition_sum_exact": true
   },
   "five_strata_repo_sum": {
-    "project_owned_total_loc": 5787,
+    "project_owned_total_loc": 5901,
     "stratum5_vendored_canon_loc": 4109,
-    "five_strata_total_loc": 9896,
-    "tier1_pct_five_strata": 0.6265
+    "five_strata_total_loc": 10010,
+    "tier1_pct_five_strata": 0.6194
   },
   "security_scans": {
     "lean_holes_found": {},
@@ -276,7 +276,7 @@
     "scripts/emit_exports.py": {
       "stratum": "stratum4_safe_host_code",
       "lang": "python",
-      "loc": 226
+      "loc": 258
     },
     "scripts/run_cve_reintro.py": {
       "stratum": "stratum4_safe_host_code",
@@ -286,7 +286,7 @@
     "scripts/trust_audit.py": {
       "stratum": "stratum4_safe_host_code",
       "lang": "python",
-      "loc": 474
+      "loc": 534
     },
     "scripts/verify_all.py": {
       "stratum": "stratum4_safe_host_code",
@@ -296,7 +296,7 @@
     "tests/test_pyca_crypto_codecert.py": {
       "stratum": "stratum4_safe_host_code",
       "lang": "python",
-      "loc": 279
+      "loc": 301
     }
   }
 }

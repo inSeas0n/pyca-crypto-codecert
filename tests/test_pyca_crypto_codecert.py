@@ -238,8 +238,10 @@ def test_dual_tcb_and_twelve_hard_negative_self_tests() -> None:
 
     st = run_hard_negative_self_tests()
     assert st["ok"] is True
-    assert st["passed_checks"] == 12
-    assert st["total_checks"] == 12
+    assert st["passed_checks"] == 14
+    assert st["total_checks"] == 14
+    assert st["checks"]["reject_lean_interpolated_sorry"] is True
+    assert st["checks"]["reject_python_ast_aliased_forbidden_calls"] is True
 
 
 def test_live_audit_and_missing_checkout_fail_closed() -> None:
@@ -300,6 +302,29 @@ def test_cve_reintro_and_hf_harbor_exports() -> None:
     assert seeds["core_cve_overlap_count"] == 0
     for s in seeds["seeds"]:
         assert s["ghsa_id"] is None
+
+    # ESC-03 hard negative: latched embargo MUST write 0 rows and raise fail-closed
+    from scripts.emit_exports import build_hf_export
+
+    with tempfile.TemporaryDirectory(prefix="pyca_hf_embargo_") as td:
+        tmp_repo = Path(td)
+        (tmp_repo / "artifacts").mkdir(parents=True)
+        raised = False
+        try:
+            build_hf_export(
+                tmp_repo,
+                reintro,
+                live_audit={"auto_embargo_latched": True, "unpatched_defects_found": 1},
+            )
+        except RuntimeError as exc:
+            assert "EMBARGO_LATCHED" in str(exc)
+            raised = True
+        assert raised is True
+        latched_out = json.loads((tmp_repo / "artifacts" / "hf_bug_injection_export.json").read_text(encoding="utf-8"))
+        assert latched_out["row_count"] == 0
+        assert latched_out["rows"] == []
+        assert latched_out["auto_embargo_latched"] is True
+        assert latched_out["embargo_status"] == "embargo_unpatched_or_missing"
 
 
 def test_hygiene_zero_leaks_and_ux_budgets() -> None:

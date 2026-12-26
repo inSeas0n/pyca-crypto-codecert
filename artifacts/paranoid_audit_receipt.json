@@ -21,18 +21,19 @@
   "repos": [
     {
       "repo": "pyca-crypto-codecert",
-      "staging": true,
+      "staging": false,
       "repo_verified": true,
-      "doi_synced": true,
+      "doi_synced": false,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 127,
+      "sha256_count": 128,
       "sha256_written": true,
       "ux_checked": true,
       "ux_clean": true,
-      "readme_bytes": 7910,
+      "readme_bytes": 8020,
+      "readme_badges": 1,
       "readme_max_para_words": 10,
-      "llms_txt_bytes": 2481,
+      "llms_txt_bytes": 2513,
       "lean_lexical_clean": true,
       "lean_total_files": 49,
       "lean_pos_files": 41,
@@ -54,8 +55,13 @@
       "palomar_ready": true,
       "tex_files": 0,
       "tex_thm_envs": 0,
-      "version": "1.0.0",
-      "violations": []
+      "version": "1.0.1",
+      "pre_mint_registry_version": "1.0.0",
+      "repo_local_violations": [],
+      "violations": [
+        "registry.ts version \"v1.0.0\" (normalized \"1.0.0\") != CITATION.cff \"1.0.1\"",
+        "registry.ts bibtex version \"1.0.0\" != CITATION.cff \"1.0.1\""
+      ]
     }
   ],
   "site_violations": []

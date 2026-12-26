@@ -2,7 +2,7 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "PycaCryptoCodeCert: Pure-Init Lean 4.37.0 & Rust+Python Real-Code Formal Verification Suite for pyca/cryptography v51.0.1",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "datePublished": "2026-12-25",
   "dateModified": "2026-12-25",
   "license": [
@@ -44,5 +44,5 @@
     "ConstellationCore",
     "Palomar"
   ],
-  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and Rust+Python BugInjection suite for pyca/cryptography v51.0.1 (commit 0221b028c126b682abadbc37f56f6ca2a2a453f3) across Pillars P1-P5 (CVE-2026-69248, CVE-2026-34073, CVE-2026-69249, CVE-2026-69247, CVE-2026-26007, CVE-2026-39892, plus M01-M02): 73 project-owned public theorems (65 zero-axiom, 8 [propext]) + 254 vendored ConstellationCore v1.5.0 canon theorems = 327 total, 32 Challenge.lean examples / 39 axiom pins (5/5 Palomar kernels), 176/176 live Rust+Python golden parity vectors (r = 1.0, #![forbid(unsafe_code)]), 8/8 isolated TempDir CVE-reintro kills, 8/8 lowercase neg/ rejections, and 1.0714% Tier-1 Dual-TCB (62 / 5,787 project LOC; 9,896 full-repo LOC, 0.6265%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); not affiliated with, endorsed by, or sponsored by the Python Cryptographic Authority (pyca), OpenSSL, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle."
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and Rust+Python BugInjection suite for pyca/cryptography v51.0.1 (commit 0221b028c126b682abadbc37f56f6ca2a2a453f3) across Pillars P1-P5 (CVE-2026-69248, CVE-2026-34073, CVE-2026-69249, CVE-2026-69247, CVE-2026-26007, CVE-2026-39892, plus M01-M02): 73 project-owned public theorems (65 zero-axiom, 8 [propext]) + 254 vendored ConstellationCore v1.5.0 canon theorems = 327 total, 32 Challenge.lean examples / 39 axiom pins (5/5 Palomar kernels), 176/176 live Rust+Python golden parity vectors (r = 1.0, #![forbid(unsafe_code)]), 8/8 isolated TempDir CVE-reintro kills, 8/8 lowercase neg/ rejections, and 1.0507% Tier-1 Dual-TCB (62 / 5,901 project LOC; 10,010 full-repo LOC, 0.6194%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); not affiliated with, endorsed by, or sponsored by the Python Cryptographic Authority (pyca), OpenSSL, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle."
 }

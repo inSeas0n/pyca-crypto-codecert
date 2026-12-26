@@ -17,6 +17,7 @@ Enforces:
 from __future__ import annotations
 
 import argparse
+import ast
 import io
 import json
 import re
@@ -127,11 +128,48 @@ def strip_lean_comments(src: str) -> str:
 
 
 def strip_lean_literals_for_scan(code: str) -> str:
-    """Mask Lean double-quoted strings and single-line char literals without matching primed idents."""
+    """Mask Lean double-quoted strings and char literals while preserving `s!\"{...}\"` interpolations."""
     out: list[str] = []
     i, n = 0, len(code)
     while i < n:
         ch = code[i]
+        # Interpolated string `s!"..."`: mask literal text, keep `{...}` executable expressions!
+        if (
+            ch == "s"
+            and i + 2 < n
+            and code[i + 1] == "!"
+            and code[i + 2] == '"'
+            and (i == 0 or not _is_lean_ident_char(code[i - 1]))
+        ):
+            out.append('s!"')
+            i += 3
+            while i < n:
+                if code[i] == "\\" and i + 1 < n:
+                    out.append("  ")
+                    i += 2
+                    continue
+                if code[i] == '"':
+                    out.append('"')
+                    i += 1
+                    break
+                if code[i] == "{":
+                    brace_depth = 1
+                    out.append(" ")
+                    i += 1
+                    while i < n and brace_depth > 0:
+                        if code[i] == "{":
+                            brace_depth += 1
+                            out.append("{")
+                        elif code[i] == "}":
+                            brace_depth -= 1
+                            out.append(" " if brace_depth == 0 else "}")
+                        else:
+                            out.append(code[i])
+                        i += 1
+                    continue
+                out.append("\n" if code[i] == "\n" else " ")
+                i += 1
+            continue
         if ch == '"':
             out.append('"')
             i += 1
@@ -251,37 +289,55 @@ def scan_rust_unsafe(src: str) -> tuple[list[str], bool]:
 
 
 def scan_python_forbidden_calls(src: str) -> list[str]:
-    """Zero-exemption Python tokenize scanner ignoring COMMENT/STRING tokens."""
+    """Zero-exemption Python `ast.parse` + `ast.walk` forbidden-call & alias scanner."""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return ["syntax_error"]
+
     found: set[str] = set()
-    toks: list[tokenize.TokenInfo] = []
-    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
-        if tok.type in (
-            tokenize.COMMENT,
-            tokenize.STRING,
-            tokenize.NL,
-            tokenize.NEWLINE,
-            tokenize.INDENT,
-            tokenize.DEDENT,
-        ):
+    mod_aliases: dict[str, str] = {}
+    func_aliases: dict[str, str] = {}
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                local = alias.asname or alias.name.split(".")[0]
+                mod_aliases[local] = alias.name
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            for alias in node.names:
+                local = alias.asname or alias.name
+                func_aliases[local] = f"{node.module}.{alias.name}"
+        elif isinstance(node, ast.Assign) and isinstance(node.value, ast.Name):
+            if node.value.id in PY_FORBIDDEN_CALLS:
+                for tgt in node.targets:
+                    if isinstance(tgt, ast.Name):
+                        func_aliases[tgt.id] = node.value.id
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
             continue
-        toks.append(tok)
-    for idx, tok in enumerate(toks):
-        if tok.type == tokenize.NAME and idx + 1 < len(toks) and toks[idx + 1].string == "(":
-            prev_dot = idx >= 1 and toks[idx - 1].string == "."
-            if not prev_dot and tok.string in PY_FORBIDDEN_CALLS:
-                found.add(tok.string)
-            elif prev_dot and idx >= 2 and (toks[idx - 2].string, tok.string) in PY_FORBIDDEN_ATTRS:
-                found.add(f"{toks[idx - 2].string}.{tok.string}")
-    # Also flag subprocess.*(..., shell=True)
-    for idx, tok in enumerate(toks):
-        if (
-            tok.type == tokenize.NAME
-            and tok.string == "shell"
-            and idx + 2 < len(toks)
-            and toks[idx + 1].string == "="
-            and toks[idx + 2].string == "True"
-        ):
-            found.add("subprocess(shell=True)")
+        fn = node.func
+        if isinstance(fn, ast.Name):
+            if fn.id in PY_FORBIDDEN_CALLS:
+                found.add(fn.id)
+            elif fn.id in func_aliases:
+                resolved = func_aliases[fn.id]
+                parts = resolved.split(".")
+                if resolved in PY_FORBIDDEN_CALLS or (
+                    len(parts) == 2 and (parts[0], parts[1]) in PY_FORBIDDEN_ATTRS
+                ):
+                    found.add(resolved)
+        elif isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name):
+            mod = mod_aliases.get(fn.value.id, fn.value.id)
+            if (mod, fn.attr) in PY_FORBIDDEN_ATTRS:
+                found.add(f"{mod}.{fn.attr}")
+            if mod == "builtins" and fn.attr in PY_FORBIDDEN_CALLS:
+                found.add(f"builtins.{fn.attr}")
+        for kw in node.keywords:
+            if kw.arg == "shell":
+                if not (isinstance(kw.value, ast.Constant) and kw.value.value is False):
+                    found.add("subprocess(shell=True)")
     return sorted(found)
 
 
@@ -525,6 +581,17 @@ def run_hard_negative_self_tests() -> dict[str, Any]:
     # 12. Rust char literal '"' MUST NOT open a fake string literal masking subsequent `unsafe { }`
     hits12, _ = scan_rust_unsafe("#![forbid(unsafe_code)]\nfn f() { let q = '\"'; unsafe { } }\n")
     checks["reject_rust_unsafe_after_quote_char_literal"] = len(hits12) > 0
+
+    # 13. Lean interpolated string `s!"{sorry}"` MUST catch executable `sorry` inside `{...}`
+    checks["reject_lean_interpolated_sorry"] = (
+        "sorry" in scan_lean_holes('def leak : String := s!"val={sorry}"\n')
+    )
+
+    # 14. Python AST aliased forbidden call (`import os as _o; _o.system(...)` & `f = eval; f(...)`)
+    checks["reject_python_ast_aliased_forbidden_calls"] = (
+        "os.system" in scan_python_forbidden_calls('import os as _o\n_o.system("echo hi")\n')
+        and "eval" in scan_python_forbidden_calls('f = eval\nf("1+1")\n')
+    )
 
     passed_n = sum(1 for v in checks.values() if v)
     total_n = len(checks)

@@ -610,7 +610,7 @@ def check_dual_tcb(repo: Path, failures: list[str]) -> dict[str, Any]:
         and not tcb["security_scans"]["rust_missing_forbid_unsafe_code"]
         and not tcb["security_scans"]["python_forbidden_calls_found"]
     )
-    st_ok = bool(st["ok"]) and st["passed_checks"] == 12 and st["total_checks"] == 12
+    st_ok = bool(st["ok"]) and st["passed_checks"] == 14 and st["total_checks"] == 14
 
     if not tcb_ok:
         failures.append("Dual-TCB boundary check failed")
@@ -744,7 +744,7 @@ def main(argv: list[str] | None = None) -> int:
     report: dict[str, Any] = {
         "schema_version": "pyca-crypto-codecert-verify-all-v1",
         "project": "PycaCryptoCodeCert",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "target": "pyca/cryptography 51.0.1",
         "ok": pre_ok,
         "verdict": "PASS_ALL_VERIFIED" if pre_ok else "FAIL_VERIFICATION",
